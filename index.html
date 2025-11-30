@@ -1,0 +1,3719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UOE CONNECT | Campus Dating</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --tinder-pink: #fd297b;
+            --tinder-orange: #ff5864;
+            --tinder-gradient: linear-gradient(to right, var(--tinder-pink), var(--tinder-orange));
+            --dark: #1e1e1e;
+            --light: #ffffff;
+            --gray: #8e8e93;
+            --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            --header-height: 70px;
+            --premium-gold: #FFD700;
+            --premium-gold-dark: #D4AF37;
+            --premium-gradient: linear-gradient(135deg, #FFD700, #D4AF37, #FFD700);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2098&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--light);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: transparent;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            height: var(--header-height);
+            transition: background 0.3s;
+        }
+
+        header.scrolled {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            height: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--light);
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+            color: var(--tinder-pink);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--tinder-pink);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--light);
+            color: var(--light);
+        }
+
+        .btn-primary {
+            background: var(--tinder-gradient);
+            color: white;
+            box-shadow: var(--card-shadow);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Premium Verification Badge */
+        .premium-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            background: var(--premium-gradient);
+            border-radius: 50%;
+            margin-left: 5px;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(255, 215, 0, 0.4);
+            animation: premiumGlow 2s ease-in-out infinite alternate;
+        }
+
+        .premium-badge::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            right: -1px;
+            bottom: -1px;
+            background: var(--premium-gradient);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.6;
+            filter: blur(3px);
+        }
+
+        .premium-badge i {
+            color: white;
+            font-size: 10px;
+            font-weight: 900;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .premium-badge-large {
+            width: 24px;
+            height: 24px;
+        }
+
+        .premium-badge-large i {
+            font-size: 12px;
+        }
+
+        @keyframes premiumGlow {
+            0% {
+                box-shadow: 0 2px 8px rgba(255, 215, 0, 0.4);
+            }
+            100% {
+                box-shadow: 0 2px 12px rgba(255, 215, 0, 0.8), 0 0 20px rgba(255, 215, 0, 0.4);
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: calc(var(--header-height) + 60px) 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin: 0 auto 2.5rem;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-bottom: 4rem;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: var(--tinder-pink);
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        /* Features Section */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--light);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: var(--tinder-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            box-shadow: var(--card-shadow);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--light);
+        }
+
+        .feature-card p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+
+        /* Profiles Section */
+        .profiles-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-filters {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.7rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 50px;
+            color: var(--light);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--tinder-gradient);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--card-shadow);
+        }
+
+        .profiles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .profile-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .profile-card:hover .profile-img {
+            transform: scale(1.05);
+        }
+
+        .profile-info {
+            padding: 1.5rem;
+        }
+
+        .profile-name {
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+            color: var(--light);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .profile-university {
+            color: var(--tinder-pink);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .profile-bio {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .profile-interests {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .interest-tag {
+            background: rgba(253, 41, 123, 0.2);
+            color: var(--light);
+            padding: 0.3rem 0.7rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 0.7rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .action-btn.primary {
+            background: var(--tinder-gradient);
+            color: white;
+        }
+
+        .action-btn.secondary {
+            background: rgba(253, 41, 123, 0.2);
+            color: var(--light);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--card-shadow);
+        }
+
+        /* How It Works */
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .steps::before {
+            content: '';
+            position: absolute;
+            top: 50px;
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            background: var(--tinder-gradient);
+            z-index: 1;
+            border-radius: 2px;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            padding: 0 1rem;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--tinder-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+            margin: 0 auto 1.5rem;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s;
+        }
+
+        .step:hover .step-number {
+            transform: scale(1.1);
+        }
+
+        .step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--light);
+        }
+
+        .step p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .testimonial-content {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            position: relative;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .testimonial-content::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--tinder-pink);
+            opacity: 0.3;
+            position: absolute;
+            top: -20px;
+            left: -10px;
+            font-family: Georgia, serif;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--tinder-pink);
+            box-shadow: var(--card-shadow);
+        }
+
+        .author-info h4 {
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+            color: var(--light);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .author-info p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 80px 0;
+            background: var(--tinder-gradient);
+            border-radius: 20px;
+            margin: 4rem 0;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 4rem 0 2rem;
+            color: white;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.7rem;
+            font-weight: 800;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--tinder-pink);
+            border-radius: 2px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .social-links a:hover {
+            background: var(--tinder-gradient);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            overflow-y: auto;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: rgba(30, 30, 30, 0.95);
+            margin: 5% auto;
+            border-radius: 20px;
+            max-width: 500px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            animation: modalAppear 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes modalAppear {
+            from { opacity: 0; transform: translateY(-50px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .close {
+            position: absolute;
+            right: 1.5rem;
+            top: 1.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: all 0.3s;
+            z-index: 10;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .close:hover {
+            color: var(--light);
+            transform: rotate(90deg);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-header {
+            padding: 2rem 2rem 1rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-header h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--light);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-header p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+        }
+
+        .modal-body {
+            padding: 1.5rem 2rem 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--light);
+            font-size: 1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+            color: var(--light);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--tinder-pink);
+            box-shadow: 0 0 0 3px rgba(253, 41, 123, 0.3);
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            color: var(--light);
+        }
+
+        .form-options {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .form-option {
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+            padding: 1.2rem 0.8rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .form-option.selected {
+            border-color: var(--tinder-pink);
+            background: rgba(253, 41, 123, 0.2);
+            transform: translateY(-3px);
+            box-shadow: var(--card-shadow);
+        }
+
+        .form-option i {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--tinder-pink);
+        }
+
+        .form-option div {
+            color: var(--light);
+            font-size: 0.9rem;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 1.5rem 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .divider span {
+            background: rgba(30, 30, 30, 0.95);
+            padding: 0 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 600;
+        }
+
+        /* Chat Modal - Improved */
+        .chat-modal {
+            max-width: 800px;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .chat-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .chat-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chat-info p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        .chat-body {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            word-wrap: break-word;
+        }
+
+        .message {
+            max-width: 70%;
+            padding: 0.8rem 1rem;
+            border-radius: 15px;
+            position: relative;
+            clear: both;
+            margin-bottom: 0.2rem;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            white-space: pre-wrap;
+            line-height: 1.4;
+        }
+
+        .message.received {
+            background: rgba(255, 255, 255, 0.1);
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        .message.sent {
+            background: var(--tinder-gradient);
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message-time {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            margin-top: 0.3rem;
+            text-align: right;
+        }
+
+        .chat-footer {
+            padding: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            gap: 1rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            color: var(--light);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .chat-send {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--tinder-gradient);
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .chat-send:hover {
+            transform: scale(1.1);
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            max-width: 1200px;
+            height: 90vh;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .admin-tab {
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: var(--light);
+        }
+
+        .admin-tab.active {
+            background: var(--tinder-gradient);
+            color: white;
+        }
+
+        .admin-content {
+            display: none;
+            height: 60vh;
+            overflow-y: auto;
+        }
+
+        .admin-content.active {
+            display: block;
+        }
+
+        .profile-form {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .profile-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .profile-edit-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .user-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .user-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+        }
+
+        .user-name {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .user-email {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .user-course {
+            color: var(--tinder-pink);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .user-status {
+            display: inline-block;
+            padding: 0.3rem 0.7rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-premium {
+            background: rgba(255, 215, 0, 0.2);
+            color: var(--premium-gold);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .status-free {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .status-pending {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+        }
+
+        /* Payment Modal */
+        .payment-modal {
+            max-width: 500px;
+        }
+
+        .payment-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .payment-steps::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.2);
+            z-index: 1;
+        }
+
+        .payment-step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .payment-step-number {
+            width: 30px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin: 0 auto 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .payment-step.active .payment-step-number {
+            background: var(--tinder-gradient);
+        }
+
+        .payment-step-label {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .payment-step.active .payment-step-label {
+            color: var(--light);
+        }
+
+        .payment-content {
+            display: none;
+        }
+
+        .payment-content.active {
+            display: block;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-option:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .payment-option.selected {
+            border: 2px solid var(--tinder-pink);
+            background: rgba(253, 41, 123, 0.1);
+        }
+
+        .payment-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--tinder-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .payment-details h4 {
+            margin-bottom: 0.3rem;
+        }
+
+        .payment-details p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        .mpesa-instructions {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .mpesa-steps {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .mpesa-steps li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* User Profile Section */
+        .profile-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--tinder-pink);
+        }
+        
+        .profile-details {
+            flex: 1;
+        }
+        
+        .profile-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--tinder-pink);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        /* Photo Upload Styles */
+        .photo-upload-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .photo-preview {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--tinder-pink);
+            margin-bottom: 1rem;
+            display: none;
+        }
+        
+        .upload-btn {
+            display: inline-block;
+            padding: 0.7rem 1.5rem;
+            background: var(--tinder-gradient);
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .file-input {
+            display: none;
+        }
+
+        /* My Chats Section */
+        .chats-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .chats-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .chat-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .chat-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+            border-color: var(--tinder-pink);
+        }
+        
+        .chat-avatar-small {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--tinder-pink);
+        }
+        
+        .chat-info-small {
+            flex: 1;
+        }
+        
+        .chat-info-small h4 {
+            margin-bottom: 0.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .chat-info-small p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .chat-time {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.8rem;
+        }
+
+        /* Premium Welcome */
+        .premium-welcome {
+            background: var(--tinder-gradient);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .premium-welcome h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .premium-welcome p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Payment Pending */
+        .payment-pending {
+            background: rgba(255, 193, 7, 0.1);
+            border: 1px solid rgba(255, 193, 7, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .payment-pending h3 {
+            color: #ffc107;
+            margin-bottom: 1rem;
+        }
+        
+        .payment-pending p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Like Limit Warning */
+        .like-limit-warning {
+            background: rgba(255, 87, 87, 0.1);
+            border: 1px solid rgba(255, 87, 87, 0.3);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+        
+        .like-limit-warning h4 {
+            color: #ff5757;
+            margin-bottom: 0.5rem;
+        }
+        
+        .like-limit-warning p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1rem;
+        }
+
+        /* Admin Payment Approvals */
+        .payment-approvals {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .approval-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .approval-info h4 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .approval-info p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+        
+        .approval-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* Notifications */
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--tinder-pink);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .notification-container {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            z-index: 1001;
+            max-width: 350px;
+            width: 100%;
+        }
+
+        .notification {
+            background: var(--tinder-gradient);
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+            box-shadow: var(--card-shadow);
+            animation: slideIn 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            width: 100%;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .notification i {
+            font-size: 1.2rem;
+        }
+
+        .notification-close {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        /* Admin Panel Specific Styles */
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .admin-stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .admin-stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--tinder-pink);
+            margin-bottom: 0.5rem;
+        }
+
+        .admin-stat-label {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .admin-action-btn {
+            padding: 0.8rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 10px;
+            color: var(--light);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .admin-action-btn:hover {
+            background: var(--tinder-gradient);
+            transform: translateY(-2px);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .data-table th {
+            background: rgba(255, 255, 255, 0.1);
+            font-weight: 700;
+            color: var(--tinder-pink);
+        }
+
+        .data-table tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .status-badge {
+            padding: 0.3rem 0.7rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4CAF50;
+        }
+
+        .status-inactive {
+            background: rgba(244, 67, 54, 0.2);
+            color: #F44336;
+        }
+
+        .status-pending {
+            background: rgba(255, 193, 7, 0.2);
+            color: #FFC107;
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--tinder-pink);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .steps {
+                flex-direction: column;
+                gap: 2.5rem;
+            }
+            
+            .steps::before {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .profiles-section {
+                padding: 2rem 1.5rem;
+            }
+            
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+            
+            .modal-content {
+                margin: 10% auto;
+                width: 90%;
+            }
+            
+            .message {
+                max-width: 85%;
+                padding: 0.8rem;
+            }
+            
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .approval-item {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .approval-actions {
+                justify-content: center;
+            }
+            
+            .notification-container {
+                right: 10px;
+                left: 10px;
+                max-width: none;
+            }
+            
+            .chat-modal {
+                max-width: 100%;
+                height: 100vh;
+                margin: 0;
+                border-radius: 0;
+            }
+            
+            .chat-body {
+                padding: 1rem;
+            }
+            
+            .chat-input {
+                padding: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <i class="fas fa-fire"></i>
+                    <span>UOE CONNECT</span>
+                </a>
+                <div class="nav-links">
+                    <a href="#home">Home</a>
+                    <a href="#features">Features</a>
+                    <a href="#profiles">Profiles</a>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#testimonials">Success Stories</a>
+                    <a href="#" id="myProfileLink" style="display: none;">My Profile</a>
+                    <a href="#" id="myChatsLink" style="display: none;">
+                        My Chats
+                        <span id="chatNotificationBadge" class="notification-badge" style="display: none;">0</span>
+                    </a>
+                </div>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline" onclick="openModal('loginModal')">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                    <button class="btn btn-primary" onclick="openModal('signupModal')">
+                        <i class="fas fa-user-plus"></i> Sign Up
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Notification Container -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Find Your Campus Spark</h1>
+                <p>Connect with amazing University of Eldoret students. Discover meaningful relationships right on campus.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" id="startMatchingBtn">
+                        <i class="fas fa-fire"></i> Start Matching Now
+                    </button>
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number" id="totalUsers">500+</div>
+                        <div class="stat-label">UOE Students</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="totalMatches">100+</div>
+                        <div class="stat-label">Matches Daily</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="activeUsers">80%</div>
+                        <div class="stat-label">Active Community</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Welcome Section (Visible when logged in as premium) -->
+    <section class="section" id="premiumWelcomeSection" style="display: none;">
+        <div class="container">
+            <div class="premium-welcome">
+                <h2>Welcome Back, Premium Member! <span class="premium-badge premium-badge-large"><i class="fas fa-check"></i></span></h2>
+                <p>You have unlimited messaging and access to all premium features. Start connecting with amazing UOE students!</p>
+                <button class="btn btn-outline" style="background: rgba(255, 255, 255, 0.2); color: white;" onclick="startMatching()">
+                    <i class="fas fa-fire"></i> Browse Profiles
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Pending Section (Visible when payment is pending) -->
+    <section class="section" id="paymentPendingSection" style="display: none;">
+        <div class="container">
+            <div class="payment-pending">
+                <h3><i class="fas fa-clock"></i> Payment Under Review</h3>
+                <p>Your premium subscription payment is being reviewed by our admin team. You'll be upgraded to premium once your payment is confirmed.</p>
+                <p>This usually takes less than 24 hours. Thank you for your patience!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Like Limit Warning (Visible when user reaches like limit) -->
+    <div id="likeLimitWarning" class="like-limit-warning" style="display: none;">
+        <h4><i class="fas fa-heart"></i> Upgrade for Unlimited Likes!</h4>
+        <p>You've reached your free like limit. Upgrade to Premium to like unlimited profiles and get more matches!</p>
+        <button class="btn btn-primary" onclick="openModal('paymentModal')">
+            <i class="fas fa-crown"></i> Upgrade to Premium
+        </button>
+    </div>
+
+    <!-- User Profile Section (Visible when logged in) -->
+    <section class="section" id="userProfileSection" style="display: none;">
+        <div class="container">
+            <div class="section-title">
+                <h2>My Profile</h2>
+                <p>Manage your profile and preferences</p>
+            </div>
+            
+            <div class="profile-section">
+                <div class="profile-header">
+                    <img id="profileAvatar" src="" alt="Profile Photo" class="profile-avatar">
+                    <div class="profile-details">
+                        <h2 id="profileName"></h2>
+                        <p id="profileCourse" class="profile-university"></p>
+                        <p id="profileBio"></p>
+                        <div class="profile-interests" id="profileInterests"></div>
+                        <div class="profile-actions">
+                            <button class="btn btn-primary" onclick="openModal('editProfileModal')">
+                                <i class="fas fa-edit"></i> Edit Profile
+                            </button>
+                            <button class="btn btn-outline" onclick="openModal('paymentModal')" id="upgradeBtn">
+                                <i class="fas fa-crown"></i> Upgrade to Premium
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="profile-stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="profileLikes">0</div>
+                        <div class="stat-label">Likes Received</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="profileMatches">0</div>
+                        <div class="stat-label">Matches</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="profileMessages">0</div>
+                        <div class="stat-label">Messages</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Chats Section (Visible when logged in) -->
+    <section class="section" id="myChatsSection" style="display: none;">
+        <div class="container">
+            <div class="section-title">
+                <h2>My Chats</h2>
+                <p>Continue your conversations</p>
+            </div>
+            
+            <div class="chats-section">
+                <div class="chats-list" id="chatsList">
+                    <!-- Chats will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why UOE CONNECT?</h2>
+                <p>Experience campus dating like never before with features designed just for UOE students</p>
+            </div>
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Smart Matching</h3>
+                    <p>Our intelligent algorithm connects you with students who share your interests, courses, and campus vibe.</p>
+                    <button class="btn btn-primary">Learn More</button>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Instant Messaging</h3>
+                    <p>Chat with your matches instantly. Free limited messages for everyone, unlimited for subscribers.</p>
+                    <button class="btn btn-primary">Learn More</button>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Campus-Only Access</h3>
+                    <p>Exclusive to UOE students. No outsiders, no fake profiles - just authentic campus connections.</p>
+                    <button class="btn btn-primary">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profiles Section -->
+    <section class="section" id="profiles">
+        <div class="container">
+            <div class="section-title">
+                <h2>Meet UOE Students</h2>
+                <p>Connect with amazing students from University of Eldoret</p>
+            </div>
+            
+            <div class="profiles-section">
+                <div id="likeLimitWarningContainer"></div>
+                
+                <div class="profile-filters">
+                    <button class="filter-btn active" data-filter="all">All Students</button>
+                    <button class="filter-btn" data-filter="nearby">Near Me</button>
+                    <button class="filter-btn" data-filter="online">Online Now</button>
+                    <button class="filter-btn" data-filter="new">New Members</button>
+                </div>
+                
+                <div class="profiles-grid" id="profilesContainer">
+                    <!-- Profiles will be loaded here by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" id="how-it-works">
+        <div class="container">
+            <div class="section-title">
+                <h2>How It Works</h2>
+                <p>Getting started with UOE CONNECT is simple</p>
+            </div>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Create Profile</h3>
+                    <p>Sign up with your email and create your profile in minutes.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Discover Matches</h3>
+                    <p>Swipe through profiles and find students who catch your interest.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Connect & Chat</h3>
+                    <p>Start conversations with your matches and build meaningful connections.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Success Stories</h2>
+                <p>See what your fellow UOE students are saying</p>
+            </div>
+            
+            <div class="testimonials" id="testimonialsContainer">
+                <!-- Testimonials will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section">
+        <div class="container">
+            <div class="cta-section">
+                <h2>Ready to Find Your Perfect Match?</h2>
+                <p>Join thousands of UOE students making meaningful connections</p>
+                <button class="btn btn-outline" style="background: rgba(255, 255, 255, 0.2); color: white;" onclick="openModal('signupModal')">
+                    <i class="fas fa-user-graduate"></i> Start Your Journey
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>UOE CONNECT</h3>
+                    <p>The official dating platform for University of Eldoret students. Connect, date, and network with fellow comrades.</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/uoe_connect" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#features"><i class="fas fa-star"></i> Features</a></li>
+                        <li><a href="#profiles"><i class="fas fa-users"></i> Profiles</a></li>
+                        <li><a href="#how-it-works"><i class="fas fa-info-circle"></i> How It Works</a></li>
+                        <li><a href="#testimonials"><i class="fas fa-comment"></i> Success Stories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-shield-alt"></i> Privacy Policy</a></li>
+                        <li><a href="#"><i class="fas fa-file-contract"></i> Terms of Service</a></li>
+                        <li><a href="#"><i class="fas fa-users-cog"></i> Community Guidelines</a></li>
+                        <li><a href="#"><i class="fas fa-exclamation-triangle"></i> Safety Tips</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:uoeconnect@gmail.com"><i class="fas fa-envelope"></i> uoeconnect@gmail.com</a></li>
+                        <li><a href="tel:+254700000000"><i class="fas fa-phone"></i> +254 7XX XXX XXX</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> University of Eldoret, Kenya</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 UOE CONNECT. For University of Eldoret students only.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <div class="modal-header">
+                <h2>Welcome Back</h2>
+                <p>Sign in to your UOE CONNECT account</p>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+                    </div>
+                    <div class="form-group" style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <input type="checkbox" id="rememberMe">
+                            <label for="rememberMe">Remember me</label>
+                        </div>
+                        <a href="#" style="color: var(--tinder-pink); text-decoration: none; font-weight: 600;">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-sign-in-alt"></i> Sign In
+                    </button>
+                </form>
+                
+                <div style="text-align: center; margin-top: 1.5rem;">
+                    <span style="color: rgba(255, 255, 255, 0.7);">Don't have an account? </span>
+                    <a href="#" style="color: var(--tinder-pink); font-weight: 700; text-decoration: none;" onclick="closeModal('loginModal'); openModal('signupModal');">Sign up</a>
+                </div>
+
+                <div style="text-align: center; margin-top: 1.5rem;">
+                    <a href="#" style="color: var(--tinder-pink); font-weight: 700; text-decoration: none;" onclick="closeModal('loginModal'); openModal('adminLoginModal');">Admin Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('signupModal')">&times;</span>
+            <div class="modal-header">
+                <h2>Join UOE CONNECT</h2>
+                <p>Create your account in less than 2 minutes</p>
+            </div>
+            <div class="modal-body">
+                <form id="signupForm">
+                    <div class="photo-upload-container">
+                        <img id="signupPreview" src="" alt="Profile Preview" class="photo-preview">
+                        <label for="signupPhoto" class="upload-btn">
+                            <i class="fas fa-camera"></i> Upload Profile Photo
+                        </label>
+                        <input type="file" id="signupPhoto" class="file-input" accept="image/*" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signupName">Full Name</label>
+                        <input type="text" id="signupName" class="form-control" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">Email Address</label>
+                        <input type="email" id="signupEmail" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" class="form-control" placeholder="Create a strong password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userCourse">Course of Study</label>
+                        <select id="userCourse" class="form-select" required>
+                            <option value="">Select your course</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Software Engineering">Software Engineering</option>
+                            <option value="Information Technology">Information Technology</option>
+                            <option value="Business Administration">Business Administration</option>
+                            <option value="Commerce">Commerce</option>
+                            <option value="Economics">Economics</option>
+                            <option value="Education Arts">Education Arts</option>
+                            <option value="Education Science">Education Science</option>
+                            <option value="Special Needs Education">Special Needs Education</option>
+                            <option value="Civil Engineering">Civil Engineering</option>
+                            <option value="Electrical Engineering">Electrical Engineering</option>
+                            <option value="Mechanical Engineering">Mechanical Engineering</option>
+                            <option value="Agricultural Engineering">Agricultural Engineering</option>
+                            <option value="Agriculture">Agriculture</option>
+                            <option value="Agribusiness Management">Agribusiness Management</option>
+                            <option value="Horticulture">Horticulture</option>
+                            <option value="Environmental Science">Environmental Science</option>
+                            <option value="Wildlife Management">Wildlife Management</option>
+                            <option value="Tourism Management">Tourism Management</option>
+                            <option value="Hospitality Management">Hospitality Management</option>
+                            <option value="Nursing">Nursing</option>
+                            <option value="Public Health">Public Health</option>
+                            <option value="Nutrition and Dietetics">Nutrition and Dietetics</option>
+                            <option value="Law">Law</option>
+                            <option value="Criminology">Criminology</option>
+                            <option value="Sociology">Sociology</option>
+                            <option value="Psychology">Psychology</option>
+                            <option value="Political Science">Political Science</option>
+                            <option value="Journalism">Journalism</option>
+                            <option value="Mass Communication">Mass Communication</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>I'm looking for</label>
+                        <div class="form-options">
+                            <div class="form-option" data-value="serious-relationship">
+                                <i class="fas fa-ring"></i>
+                                <div>Serious Relationship</div>
+                            </div>
+                            <div class="form-option" data-value="casual-dating">
+                                <i class="fas fa-heart"></i>
+                                <div>Casual Dating</div>
+                            </div>
+                            <div class="form-option" data-value="no-strings-attached">
+                                <i class="fas fa-fire"></i>
+                                <div>No Strings Attached</div>
+                            </div>
+                            <div class="form-option" data-value="friendship">
+                                <i class="fas fa-user-friends"></i>
+                                <div>Friendship</div>
+                            </div>
+                            <div class="form-option" data-value="study-partner">
+                                <i class="fas fa-book"></i>
+                                <div>Study Partner</div>
+                            </div>
+                            <div class="form-option" data-value="open-to-anything">
+                                <i class="fas fa-star"></i>
+                                <div>Open to Anything</div>
+                            </div>
+                        </div>
+                        <input type="hidden" id="userType" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="checkbox" id="agreeTerms" required>
+                        <label for="agreeTerms">I agree to the <a href="#" style="color: var(--tinder-pink); font-weight: 600;">Terms of Service</a> and <a href="#" style="color: var(--tinder-pink); font-weight: 600;">Privacy Policy</a></label>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                </form>
+                
+                <div style="text-align: center; margin-top: 1.5rem;">
+                    <span style="color: rgba(255, 255, 255, 0.7);">Already have an account? </span>
+                    <a href="#" style="color: var(--tinder-pink); font-weight: 700; text-decoration: none;" onclick="closeModal('signupModal'); openModal('loginModal');">Sign in</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="editProfileModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('editProfileModal')">&times;</span>
+            <div class="modal-header">
+                <h2>Edit Profile</h2>
+                <p>Update your profile information</p>
+            </div>
+            <div class="modal-body">
+                <form id="editProfileForm">
+                    <div class="photo-upload-container">
+                        <img id="editProfilePreview" src="" alt="Profile Preview" class="photo-preview">
+                        <label for="profilePhoto" class="upload-btn">
+                            <i class="fas fa-camera"></i> Change Photo
+                        </label>
+                        <input type="file" id="profilePhoto" class="file-input" accept="image/*">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editName">Full Name</label>
+                        <input type="text" id="editName" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editCourse">Course of Study</label>
+                        <select id="editCourse" class="form-select" required>
+                            <option value="">Select your course</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Software Engineering">Software Engineering</option>
+                            <option value="Information Technology">Information Technology</option>
+                            <option value="Business Administration">Business Administration</option>
+                            <option value="Commerce">Commerce</option>
+                            <option value="Economics">Economics</option>
+                            <option value="Education Arts">Education Arts</option>
+                            <option value="Education Science">Education Science</option>
+                            <option value="Special Needs Education">Special Needs Education</option>
+                            <option value="Civil Engineering">Civil Engineering</option>
+                            <option value="Electrical Engineering">Electrical Engineering</option>
+                            <option value="Mechanical Engineering">Mechanical Engineering</option>
+                            <option value="Agricultural Engineering">Agricultural Engineering</option>
+                            <option value="Agriculture">Agriculture</option>
+                            <option value="Agribusiness Management">Agribusiness Management</option>
+                            <option value="Horticulture">Horticulture</option>
+                            <option value="Environmental Science">Environmental Science</option>
+                            <option value="Wildlife Management">Wildlife Management</option>
+                            <option value="Tourism Management">Tourism Management</option>
+                            <option value="Hospitality Management">Hospitality Management</option>
+                            <option value="Nursing">Nursing</option>
+                            <option value="Public Health">Public Health</option>
+                            <option value="Nutrition and Dietetics">Nutrition and Dietetics</option>
+                            <option value="Law">Law</option>
+                            <option value="Criminology">Criminology</option>
+                            <option value="Sociology">Sociology</option>
+                            <option value="Psychology">Psychology</option>
+                            <option value="Political Science">Political Science</option>
+                            <option value="Journalism">Journalism</option>
+                            <option value="Mass Communication">Mass Communication</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editBio">Bio</label>
+                        <textarea id="editBio" class="form-control" rows="3" placeholder="Tell others about yourself"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editInterests">Interests (comma separated)</label>
+                        <input type="text" id="editInterests" class="form-control" placeholder="e.g. Music, Sports, Reading">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>I'm looking for</label>
+                        <div class="form-options">
+                            <div class="form-option" data-value="serious-relationship">
+                                <i class="fas fa-ring"></i>
+                                <div>Serious Relationship</div>
+                            </div>
+                            <div class="form-option" data-value="casual-dating">
+                                <i class="fas fa-heart"></i>
+                                <div>Casual Dating</div>
+                            </div>
+                            <div class="form-option" data-value="no-strings-attached">
+                                <i class="fas fa-fire"></i>
+                                <div>No Strings Attached</div>
+                            </div>
+                            <div class="form-option" data-value="friendship">
+                                <i class="fas fa-user-friends"></i>
+                                <div>Friendship</div>
+                            </div>
+                            <div class="form-option" data-value="study-partner">
+                                <i class="fas fa-book"></i>
+                                <div>Study Partner</div>
+                            </div>
+                            <div class="form-option" data-value="open-to-anything">
+                                <i class="fas fa-star"></i>
+                                <div>Open to Anything</div>
+                            </div>
+                        </div>
+                        <input type="hidden" id="editUserType" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('adminLoginModal')">&times;</span>
+            <div class="modal-header">
+                <h2>Admin Access</h2>
+                <p>Enter admin credentials to continue</p>
+            </div>
+            <div class="modal-body">
+                <form id="adminLoginForm">
+                    <div class="form-group">
+                        <label for="adminEmail">Admin Email</label>
+                        <input type="email" id="adminEmail" class="form-control" placeholder="Enter admin email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminPassword">Password</label>
+                        <input type="password" id="adminPassword" class="form-control" placeholder="Enter admin password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-lock"></i> Access Admin Panel
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Modal -->
+    <div id="chatModal" class="modal">
+        <div class="modal-content chat-modal">
+            <span class="close" onclick="closeModal('chatModal')">&times;</span>
+            <div class="chat-header">
+                <img src="" alt="" class="chat-avatar" id="chatAvatar">
+                <div class="chat-info">
+                    <h3 id="chatName"></h3>
+                    <p id="chatCourse"></p>
+                </div>
+            </div>
+            <div class="chat-body" id="chatBody">
+                <!-- Messages will be loaded here -->
+            </div>
+            <div class="chat-footer">
+                <input type="text" class="chat-input" id="chatInput" placeholder="Type your message...">
+                <button class="chat-send" id="chatSend">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content payment-modal">
+            <span class="close" onclick="closeModal('paymentModal')">&times;</span>
+            <div class="modal-header">
+                <h2>Upgrade to Premium</h2>
+                <p>Unlock unlimited messaging and premium features</p>
+            </div>
+            <div class="modal-body">
+                <div class="payment-steps">
+                    <div class="payment-step active" id="step1">
+                        <div class="payment-step-number">1</div>
+                        <div class="payment-step-label">Select Plan</div>
+                    </div>
+                    <div class="payment-step" id="step2">
+                        <div class="payment-step-number">2</div>
+                        <div class="payment-step-label">Payment</div>
+                    </div>
+                    <div class="payment-step" id="step3">
+                        <div class="payment-step-number">3</div>
+                        <div class="payment-step-label">Confirmation</div>
+                    </div>
+                </div>
+
+                <div class="payment-content active" id="planSelection">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--light);">Choose Your Plan</h3>
+                    <div class="payment-option selected" data-plan="premium">
+                        <div class="payment-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <div class="payment-details">
+                            <h4>Premium Membership <span class="premium-badge"><i class="fas fa-check"></i></span></h4>
+                            <p>Unlimited likes, unlimited messages, advanced filters, and priority support</p>
+                            <p style="color: var(--tinder-pink); font-weight: 700; margin-top: 0.5rem;">KES 100 / month</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;" onclick="goToPaymentStep(2)">
+                        Continue to Payment
+                    </button>
+                </div>
+
+                <div class="payment-content" id="paymentMethod">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--light);">Payment Method</h3>
+                    <div class="payment-option selected" data-method="mpesa">
+                        <div class="payment-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="payment-details">
+                            <h4>M-Pesa</h4>
+                            <p>Pay via M-Pesa Till Number</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mpesa-instructions">
+                        <h4 style="margin-bottom: 1rem;">How to Pay with M-Pesa:</h4>
+                        <ol class="mpesa-steps">
+                            <li>Go to M-Pesa on your phone</li>
+                            <li>Select "Lipa Na M-Pesa"</li>
+                            <li>Select "Buy Goods and Services"</li>
+                            <li>Enter Till Number: <strong>6504545</strong></li>
+                            <li>Enter Amount: <strong>KES 100</strong></li>
+                            <li>Enter your M-Pesa PIN and confirm</li>
+                        </ol>
+                        <p style="margin-top: 1rem; color: var(--tinder-pink); font-weight: 600;">
+                            After payment, enter your M-Pesa name and the full M-Pesa message below:
+                        </p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="mpesaName">Your M-Pesa Name</label>
+                        <input type="text" id="mpesaName" class="form-control" placeholder="Enter the name registered with your M-Pesa">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="mpesaMessage">Full M-Pesa Message</label>
+                        <textarea id="mpesaMessage" class="form-control" rows="3" placeholder="Paste the complete M-Pesa confirmation message here"></textarea>
+                    </div>
+                    
+                    <button class="btn btn-primary" style="width: 100%;" onclick="submitPayment()">
+                        Submit Payment Details
+                    </button>
+                    <button class="btn btn-outline" style="width: 100%; margin-top: 1rem;" onclick="goToPaymentStep(1)">
+                        Back to Plan Selection
+                    </button>
+                </div>
+
+                <div class="payment-content" id="paymentConfirmation">
+                    <div style="text-align: center; padding: 2rem 0;">
+                        <div class="feature-icon" style="margin: 0 auto 1.5rem;">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3 style="margin-bottom: 1rem; color: var(--light);">Payment Details Submitted!</h3>
+                        <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 2rem;">
+                            Your payment details have been submitted for review. Our admin team will verify your payment and upgrade your account to premium within 24 hours.
+                        </p>
+                        <button class="btn btn-primary" onclick="closeModal('paymentModal')">
+                            Continue Browsing
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="modal">
+        <div class="modal-content admin-panel">
+            <span class="close" onclick="closeModal('adminPanel')">&times;</span>
+            <div class="modal-header">
+                <h2>Admin Dashboard</h2>
+                <p>Manage users, profiles and platform settings</p>
+            </div>
+            <div class="modal-body">
+                <!-- Admin Stats -->
+                <div class="admin-stats">
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-value" id="totalUsersCount">0</div>
+                        <div class="admin-stat-label">Total Users</div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-value" id="premiumUsersCount">0</div>
+                        <div class="admin-stat-label">Premium Users</div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-value" id="pendingPaymentsCount">0</div>
+                        <div class="admin-stat-label">Pending Payments</div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-value" id="totalMatchesCount">0</div>
+                        <div class="admin-stat-label">Total Matches</div>
+                    </div>
+                </div>
+
+                <div class="admin-tabs">
+                    <button class="admin-tab active" onclick="openAdminTab('dashboard')">Dashboard</button>
+                    <button class="admin-tab" onclick="openAdminTab('users')">Manage Users</button>
+                    <button class="admin-tab" onclick="openAdminTab('payments')">Payment Approvals</button>
+                    <button class="admin-tab" onclick="openAdminTab('profiles')">Manage Profiles</button>
+                    <button class="admin-tab" onclick="openAdminTab('testimonials')">Success Stories</button>
+                    <button class="admin-tab" onclick="openAdminTab('settings')">Platform Settings</button>
+                </div>
+                
+                <!-- Dashboard Tab -->
+                <div id="adminDashboard" class="admin-content active">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--light);">Platform Overview</h3>
+                    
+                    <div class="admin-actions">
+                        <button class="admin-action-btn" onclick="exportUserData()">
+                            <i class="fas fa-download"></i> Export User Data
+                        </button>
+                        <button class="admin-action-btn" onclick="sendBroadcastNotification()">
+                            <i class="fas fa-bullhorn"></i> Send Broadcast
+                        </button>
+                        <button class="admin-action-btn" onclick="refreshAdminData()">
+                            <i class="fas fa-sync"></i> Refresh Data
+                        </button>
+                    </div>
+
+                    <div class="profile-form">
+                        <h4 style="margin-bottom: 1rem; color: var(--light);">Quick Actions</h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                            <button class="btn btn-primary" onclick="openAdminTab('users')">
+                                <i class="fas fa-users"></i> View All Users
+                            </button>
+                            <button class="btn btn-primary" onclick="openAdminTab('payments')">
+                                <i class="fas fa-money-bill"></i> Review Payments
+                            </button>
+                            <button class="btn btn-primary" onclick="openAdminTab('profiles')">
+                                <i class="fas fa-user-plus"></i> Add Sample Profile
+                            </button>
+                            <button class="btn btn-primary" onclick="openAdminTab('settings')">
+                                <i class="fas fa-cog"></i> Platform Settings
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <h4 style="margin-bottom: 1rem; color: var(--light);">Recent Activity</h4>
+                        <div id="recentActivity">
+                            <!-- Recent activity will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Users Tab -->
+                <div id="adminUsers" class="admin-content">
+                    <div style="display: flex; justify-content: between; align-items: center; margin-bottom: 1.5rem;">
+                        <h3 style="color: var(--light);">Registered Users</h3>
+                        <div class="admin-actions">
+                            <input type="text" id="userSearch" class="form-control" placeholder="Search users..." style="width: 250px;">
+                            <button class="admin-action-btn" onclick="searchUsers()">
+                                <i class="fas fa-search"></i> Search
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="user-list" id="adminUserList">
+                        <!-- Users will be loaded here -->
+                    </div>
+                </div>
+                
+                <!-- Payments Tab -->
+                <div id="adminPayments" class="admin-content">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--light);">Payment Approvals</h3>
+                    <div class="payment-approvals">
+                        <div id="pendingPaymentsList">
+                            <!-- Pending payments will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Profiles Tab -->
+                <div id="adminProfiles" class="admin-content">
+                    <div class="profile-form" id="adminProfileForm">
+                        <h3 style="margin-bottom: 1.5rem; color: var(--light);">Add/Edit Profile</h3>
+                        
+                        <div class="photo-upload-container">
+                            <img id="adminPhotoPreview" src="" alt="Profile Preview" class="photo-preview">
+                            <label for="adminPhoto" class="upload-btn">
+                                <i class="fas fa-camera"></i> Upload Profile Photo
+                            </label>
+                            <input type="file" id="adminPhoto" class="file-input" accept="image/*">
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                            <div class="form-group">
+                                <label for="adminName">Full Name</label>
+                                <input type="text" id="adminName" class="form-control" placeholder="Enter full name">
+                            </div>
+                            <div class="form-group">
+                                <label for="adminCourse">Course</label>
+                                <input type="text" id="adminCourse" class="form-control" placeholder="Enter course">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="adminBio">Bio</label>
+                            <textarea id="adminBio" class="form-control" rows="3" placeholder="Enter bio"></textarea>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                            <div class="form-group">
+                                <label for="adminInterests">Interests (comma separated)</label>
+                                <input type="text" id="adminInterests" class="form-control" placeholder="e.g. Music, Sports, Reading">
+                            </div>
+                            <div class="form-group">
+                                <label>Profile Type</label>
+                                <select id="adminProfileType" class="form-select">
+                                    <option value="serious-relationship">Serious Relationship</option>
+                                    <option value="casual-dating">Casual Dating</option>
+                                    <option value="no-strings-attached">No Strings Attached</option>
+                                    <option value="friendship">Friendship</option>
+                                    <option value="study-partner">Study Partner</option>
+                                    <option value="open-to-anything">Open to Anything</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 1rem;">
+                            <button class="btn btn-primary" onclick="addProfile()">
+                                <i class="fas fa-plus"></i> Add Profile
+                            </button>
+                            <button class="btn btn-secondary" onclick="clearAdminForm()">
+                                <i class="fas fa-times"></i> Clear
+                            </button>
+                            <button class="btn btn-outline" onclick="generateRandomProfile()">
+                                <i class="fas fa-random"></i> Generate Random
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin: 2rem 0 1rem; color: var(--light);">All Profiles</h3>
+                    <div class="profile-list" id="adminProfileList">
+                        <!-- Admin profiles will be loaded here -->
+                    </div>
+                </div>
+                
+                <!-- Testimonials Tab -->
+                <div id="adminTestimonials" class="admin-content">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--light);">Success Stories</h3>
+                    <div class="profile-form">
+                        <h4 style="margin-bottom: 1rem; color: var(--light);">Add New Success Story</h4>
+                        
+                        <div class="photo-upload-container">
+                            <img id="testimonialPhotoPreview" src="" alt="Photo Preview" class="photo-preview">
+                            <label for="testimonialPhotoUpload" class="upload-btn">
+                                <i class="fas fa-camera"></i> Upload Author Photo
+                            </label>
+                            <input type="file" id="testimonialPhotoUpload" class="file-input" accept="image/*">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="testimonialContent">Story Content</label>
+                            <textarea id="testimonialContent" class="form-control" rows="4" placeholder="Enter the success story"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="testimonialAuthor">Author Name</label>
+                            <input type="text" id="testimonialAuthor" class="form-control" placeholder="Enter author name">
+                        </div>
+                        <div class="form-group">
+                            <label for="testimonialCourse">Author Course</label>
+                            <input type="text" id="testimonialCourse" class="form-control" placeholder="Enter author course">
+                        </div>
+                        <button class="btn btn-primary" onclick="addTestimonial()">
+                            <i class="fas fa-plus"></i> Add Success Story
+                        </button>
+                    </div>
+                    
+                    <h4 style="margin: 2rem 0 1rem; color: var(--light);">Current Success Stories</h4>
+                    <div id="adminTestimonialsList">
+                        <!-- Testimonials will be loaded here -->
+                    </div>
+                </div>
+                
+                <!-- Settings Tab -->
+                <div id="adminSettings" class="admin-content">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--light);">Platform Settings</h3>
+                    
+                    <div class="profile-form">
+                        <h4 style="margin-bottom: 1rem; color: var(--light);">Limits & Restrictions</h4>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                            <div class="form-group">
+                                <label for="maxFreeMessages">Max Free Messages</label>
+                                <input type="number" id="maxFreeMessages" class="form-control" value="5" min="1" max="50">
+                            </div>
+                            <div class="form-group">
+                                <label for="maxFreeLikes">Max Free Likes</label>
+                                <input type="number" id="maxFreeLikes" class="form-control" value="5" min="1" max="50">
+                            </div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                            <div class="form-group">
+                                <label for="subscriptionPrice">Subscription Price (KES)</label>
+                                <input type="number" id="subscriptionPrice" class="form-control" value="100" min="50" max="1000">
+                            </div>
+                            <div class="form-group">
+                                <label for="freeTrialDays">Free Trial Days</label>
+                                <input type="number" id="freeTrialDays" class="form-control" value="0" min="0" max="30">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-form" style="margin-top: 2rem;">
+                        <h4 style="margin-bottom: 1rem; color: var(--light);">Platform Configuration</h4>
+                        <div class="form-group">
+                            <label for="siteName">Site Name</label>
+                            <input type="text" id="siteName" class="form-control" value="UOE CONNECT">
+                        </div>
+                        <div class="form-group">
+                            <label for="adminEmail">Admin Email</label>
+                            <input type="email" id="adminEmail" class="form-control" value="admin@uoeconnect.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="mpesaTill">M-Pesa Till Number</label>
+                            <input type="text" id="mpesaTill" class="form-control" value="6504545">
+                        </div>
+                    </div>
+
+                    <div class="profile-form" style="margin-top: 2rem;">
+                        <h4 style="margin-bottom: 1rem; color: var(--light);">Danger Zone</h4>
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <button class="btn btn-secondary" onclick="clearAllData()">
+                                <i class="fas fa-trash"></i> Clear All Data
+                            </button>
+                            <button class="btn btn-secondary" onclick="resetPlatform()">
+                                <i class="fas fa-redo"></i> Reset Platform
+                            </button>
+                            <button class="btn btn-outline" style="border-color: #f44336; color: #f44336;" onclick="deleteAllUsers()">
+                                <i class="fas fa-exclamation-triangle"></i> Delete All Users
+                            </button>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 2rem;" onclick="updatePlatformSettings()">
+                        <i class="fas fa-save"></i> Save All Settings
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // API Base URL - will work on Netlify
+        const API_BASE = '/.netlify/functions';
+
+        // Enhanced Data Service with API integration
+        const DataService = {
+            // Get all profiles
+            async getProfiles() {
+                try {
+                    const response = await fetch(`${API_BASE}/profiles`);
+                    if (response.ok) {
+                        return await response.json();
+                    }
+                    throw new Error('Failed to fetch profiles');
+                } catch (error) {
+                    console.error('Error fetching profiles:', error);
+                    // Fallback to localStorage
+                    return JSON.parse(localStorage.getItem('uoeConnectSampleProfiles')) || [];
+                }
+            },
+
+            // Get all users
+            async getUsers() {
+                try {
+                    const response = await fetch(`${API_BASE}/users`);
+                    if (response.ok) {
+                        return await response.json();
+                    }
+                    throw new Error('Failed to fetch users');
+                } catch (error) {
+                    console.error('Error fetching users:', error);
+                    return JSON.parse(localStorage.getItem('uoeConnectUsers')) || [];
+                }
+            },
+
+            // Create new user
+            async createUser(userData) {
+                try {
+                    const response = await fetch(`${API_BASE}/users`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(userData)
+                    });
+
+                    if (response.ok) {
+                        const user = await response.json();
+                        // Also store in localStorage as backup
+                        const localUsers = JSON.parse(localStorage.getItem('uoeConnectUsers')) || [];
+                        localUsers.push(user);
+                        localStorage.setItem('uoeConnectUsers', JSON.stringify(localUsers));
+                        return user;
+                    }
+                    throw new Error('Failed to create user');
+                } catch (error) {
+                    console.error('Error creating user:', error);
+                    // Fallback to localStorage
+                    const user = {
+                        ...userData,
+                        id: Date.now().toString(),
+                        createdAt: new Date().toISOString()
+                    };
+                    const localUsers = JSON.parse(localStorage.getItem('uoeConnectUsers')) || [];
+                    localUsers.push(user);
+                    localStorage.setItem('uoeConnectUsers', JSON.stringify(localUsers));
+                    return user;
+                }
+            },
+
+            // Update user
+            async updateUser(userId, userData) {
+                try {
+                    const response = await fetch(`${API_BASE}/users`, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ ...userData, id: userId })
+                    });
+
+                    if (response.ok) {
+                        const user = await response.json();
+                        // Update localStorage as well
+                        const localUsers = JSON.parse(localStorage.getItem('uoeConnectUsers')) || [];
+                        const index = localUsers.findIndex(u => u.id === userId);
+                        if (index !== -1) {
+                            localUsers[index] = user;
+                            localStorage.setItem('uoeConnectUsers', JSON.stringify(localUsers));
+                        }
+                        return user;
+                    }
+                    throw new Error('Failed to update user');
+                } catch (error) {
+                    console.error('Error updating user:', error);
+                    // Fallback to localStorage
+                    const localUsers = JSON.parse(localStorage.getItem('uoeConnectUsers')) || [];
+                    const index = localUsers.findIndex(u => u.id === userId);
+                    if (index !== -1) {
+                        localUsers[index] = { ...localUsers[index], ...userData };
+                        localStorage.setItem('uoeConnectUsers', JSON.stringify(localUsers));
+                        return localUsers[index];
+                    }
+                    return null;
+                }
+            },
+
+            // Get chats
+            async getChats() {
+                try {
+                    const response = await fetch(`${API_BASE}/chats`);
+                    if (response.ok) {
+                        return await response.json();
+                    }
+                    throw new Error('Failed to fetch chats');
+                } catch (error) {
+                    console.error('Error fetching chats:', error);
+                    return JSON.parse(localStorage.getItem('uoeConnectChats')) || {};
+                }
+            },
+
+            // Send message
+            async sendMessage(userId, targetUserId, message) {
+                try {
+                    const response = await fetch(`${API_BASE}/chats`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ userId, targetUserId, message })
+                    });
+
+                    if (response.ok) {
+                        const newMessage = await response.json();
+                        // Update localStorage as well
+                        const chatKey = [userId, targetUserId].sort().join('_');
+                        const localChats = JSON.parse(localStorage.getItem('uoeConnectChats')) || {};
+                        if (!localChats[chatKey]) {
+                            localChats[chatKey] = {
+                                participants: [userId, targetUserId],
+                                messages: []
+                            };
+                        }
+                        localChats[chatKey].messages.push(newMessage);
+                        localStorage.setItem('uoeConnectChats', JSON.stringify(localChats));
+                        return newMessage;
+                    }
+                    throw new Error('Failed to send message');
+                } catch (error) {
+                    console.error('Error sending message:', error);
+                    // Fallback to localStorage
+                    const chatKey = [userId, targetUserId].sort().join('_');
+                    const localChats = JSON.parse(localStorage.getItem('uoeConnectChats')) || {};
+                    if (!localChats[chatKey]) {
+                        localChats[chatKey] = {
+                            participants: [userId, targetUserId],
+                            messages: []
+                        };
+                    }
+                    const newMessage = {
+                        id: Date.now().toString(),
+                        senderId: userId,
+                        text: message,
+                        timestamp: new Date().toISOString()
+                    };
+                    localChats[chatKey].messages.push(newMessage);
+                    localStorage.setItem('uoeConnectChats', JSON.stringify(localChats));
+                    return newMessage;
+                }
+            }
+        };
+
+        // Enhanced Admin Functionality
+        const AdminService = {
+            // Admin credentials
+            credentials: {
+                email: "admin@uoeconnect.com",
+                password: "admin123"
+            },
+
+            // Platform settings with defaults
+            platformSettings: JSON.parse(localStorage.getItem('uoeConnectSettings')) || {
+                maxFreeMessages: 5,
+                maxFreeLikes: 5,
+                subscriptionPrice: 100,
+                freeTrialDays: 0,
+                siteName: "UOE CONNECT",
+                adminEmail: "admin@uoeconnect.com",
+                mpesaTill: "6504545"
+            },
+
+            // Initialize admin panel
+            async init() {
+                this.loadPlatformSettings();
+                await this.loadAdminStats();
+                this.loadRecentActivity();
+            },
+
+            // Load platform settings into form
+            loadPlatformSettings() {
+                const settings = this.platformSettings;
+                document.getElementById('maxFreeMessages').value = settings.maxFreeMessages;
+                document.getElementById('maxFreeLikes').value = settings.maxFreeLikes;
+                document.getElementById('subscriptionPrice').value = settings.subscriptionPrice;
+                document.getElementById('freeTrialDays').value = settings.freeTrialDays;
+                document.getElementById('siteName').value = settings.siteName;
+                document.getElementById('adminEmail').value = settings.adminEmail;
+                document.getElementById('mpesaTill').value = settings.mpesaTill;
+            },
+
+            // Update platform settings
+            updatePlatformSettings() {
+                const newSettings = {
+                    maxFreeMessages: parseInt(document.getElementById('maxFreeMessages').value),
+                    maxFreeLikes: parseInt(document.getElementById('maxFreeLikes').value),
+                    subscriptionPrice: parseInt(document.getElementById('subscriptionPrice').value),
+                    freeTrialDays: parseInt(document.getElementById('freeTrialDays').value),
+                    siteName: document.getElementById('siteName').value,
+                    adminEmail: document.getElementById('adminEmail').value,
+                    mpesaTill: document.getElementById('mpesaTill').value
+                };
+
+                this.platformSettings = { ...this.platformSettings, ...newSettings };
+                localStorage.setItem('uoeConnectSettings', JSON.stringify(this.platformSettings));
+                
+                showNotification('Platform settings updated successfully!', 'check');
+                return true;
+            },
+
+            // Load admin statistics
+            async loadAdminStats() {
+                const users = await DataService.getUsers();
+                const payments = JSON.parse(localStorage.getItem('uoeConnectPendingPayments')) || [];
+                const chats = await DataService.getChats();
+                
+                document.getElementById('totalUsersCount').textContent = users.length;
+                document.getElementById('premiumUsersCount').textContent = users.filter(u => u.premium).length;
+                document.getElementById('pendingPaymentsCount').textContent = payments.length;
+                document.getElementById('totalMatchesCount').textContent = Object.keys(chats).length;
+            },
+
+            // Load recent activity
+            loadRecentActivity() {
+                const activities = [
+                    { type: 'user', message: 'New user registered: John Doe', time: '2 hours ago' },
+                    { type: 'payment', message: 'Payment received from Jane Smith', time: '4 hours ago' },
+                    { type: 'profile', message: 'Profile updated by Mike Johnson', time: '6 hours ago' },
+                    { type: 'match', message: 'New match between Sarah and David', time: '8 hours ago' }
+                ];
+
+                const container = document.getElementById('recentActivity');
+                container.innerHTML = activities.map(activity => `
+                    <div class="profile-edit-card" style="margin-bottom: 1rem;">
+                        <div style="display: flex; justify-content: between; align-items: center;">
+                            <div>
+                                <p style="margin: 0; color: var(--light);">${activity.message}</p>
+                                <p style="margin: 0; color: rgba(255,255,255,0.7); font-size: 0.8rem;">${activity.time}</p>
+                            </div>
+                            <span class="status-badge ${'status-' + activity.type}">
+                                ${activity.type.toUpperCase()}
+                            </span>
+                        </div>
+                    </div>
+                `).join('');
+            },
+
+            // Load users for admin
+            async loadUsers() {
+                const users = await DataService.getUsers();
+                const container = document.getElementById('adminUserList');
+                
+                if (users.length === 0) {
+                    container.innerHTML = '<div style="text-align: center; color: rgba(255,255,255,0.7); padding: 2rem;">No users found.</div>';
+                    return;
+                }
+
+                container.innerHTML = users.map(user => `
+                    <div class="user-card">
+                        <img src="${user.profilePhoto || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(user.name) + '&background=fd297b&color=fff'}" alt="${user.name}" class="user-avatar">
+                        <div class="user-name">${user.name}${user.premium ? ' <span class="premium-badge"><i class="fas fa-check"></i></span>' : ''}</div>
+                        <div class="user-email">${user.email}</div>
+                        <div class="user-course">${user.course}</div>
+                        <div class="user-status ${user.premium ? 'status-premium' : user.paymentPending ? 'status-pending' : 'status-free'}">
+                            ${user.premium ? 'Premium' : user.paymentPending ? 'Pending' : 'Free'}
+                        </div>
+                        <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                            <button class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.8rem;" onclick="AdminService.editUser('${user.id}')">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.8rem;" onclick="AdminService.deleteUser('${user.id}')">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                            ${!user.premium ? `
+                            <button class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.8rem;" onclick="AdminService.upgradeUser('${user.id}')">
+                                <i class="fas fa-crown"></i> Upgrade
+                            </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `).join('');
+            },
+
+            // Load pending payments
+            loadPendingPayments() {
+                const payments = JSON.parse(localStorage.getItem('uoeConnectPendingPayments')) || [];
+                const container = document.getElementById('pendingPaymentsList');
+                
+                if (payments.length === 0) {
+                    container.innerHTML = '<p style="text-align: center; color: rgba(255,255,255,0.7);">No pending payments to review.</p>';
+                    return;
+                }
+                
+                container.innerHTML = payments.map(payment => `
+                    <div class="approval-item">
+                        <div class="approval-info">
+                            <h4>${payment.userName}</h4>
+                            <p><strong>M-Pesa Name:</strong> ${payment.mpesaName}</p>
+                            <p><strong>Amount:</strong> KES ${payment.amount}</p>
+                            <p><strong>Date:</strong> ${new Date(payment.date).toLocaleDateString()}</p>
+                            <p><strong>M-Pesa Message:</strong> ${payment.mpesaMessage}</p>
+                        </div>
+                        <div class="approval-actions">
+                            <button class="btn btn-primary" onclick="AdminService.approvePayment('${payment.id}')">
+                                <i class="fas fa-check"></i> Approve
+                            </button>
+                            <button class="btn btn-secondary" onclick="AdminService.rejectPayment('${payment.id}')">
+                                <i class="fas fa-times"></i> Reject
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            },
+
+            // Approve payment
+            async approvePayment(paymentId) {
+                const payments = JSON.parse(localStorage.getItem('uoeConnectPendingPayments')) || [];
+                const paymentIndex = payments.findIndex(p => p.id === paymentId);
+                
+                if (paymentIndex !== -1) {
+                    const payment = payments[paymentIndex];
+                    
+                    // Update user to premium
+                    const users = await DataService.getUsers();
+                    const userIndex = users.findIndex(u => u.id === payment.userId);
+                    
+                    if (userIndex !== -1) {
+                        users[userIndex].premium = true;
+                        users[userIndex].paymentPending = false;
+                        await DataService.updateUser(payment.userId, users[userIndex]);
+                    }
+                    
+                    // Remove from pending payments
+                    payments.splice(paymentIndex, 1);
+                    localStorage.setItem('uoeConnectPendingPayments', JSON.stringify(payments));
+                    
+                    this.loadPendingPayments();
+                    this.loadAdminStats();
+                    showNotification('Payment approved! User upgraded to premium.', 'check');
+                }
+            },
+
+            // Reject payment
+            rejectPayment(paymentId) {
+                const payments = JSON.parse(localStorage.getItem('uoeConnectPendingPayments')) || [];
+                const paymentIndex = payments.findIndex(p => p.id === paymentId);
+                
+                if (paymentIndex !== -1) {
+                    const payment = payments[paymentIndex];
+                    
+                    // Remove from pending payments
+                    payments.splice(paymentIndex, 1);
+                    localStorage.setItem('uoeConnectPendingPayments', JSON.stringify(payments));
+                    
+                    this.loadPendingPayments();
+                    this.loadAdminStats();
+                    showNotification('Payment rejected!', 'check');
+                }
+            },
+
+            // Edit user
+            editUser(userId) {
+                // In a real implementation, you would open an edit modal
+                showNotification(`Editing user: ${userId}`, 'edit');
+            },
+
+            // Delete user
+            async deleteUser(userId) {
+                if (confirm('Are you sure you want to delete this user? This action cannot be undone.')) {
+                    const users = await DataService.getUsers();
+                    const updatedUsers = users.filter(u => u.id !== userId);
+                    
+                    // Update localStorage
+                    localStorage.setItem('uoeConnectUsers', JSON.stringify(updatedUsers));
+                    
+                    // In a real implementation, you would call API to delete user
+                    showNotification('User deleted successfully!', 'check');
+                    this.loadUsers();
+                    this.loadAdminStats();
+                }
+            },
+
+            // Upgrade user to premium
+            async upgradeUser(userId) {
+                const users = await DataService.getUsers();
+                const userIndex = users.findIndex(u => u.id === userId);
+                
+                if (userIndex !== -1) {
+                    users[userIndex].premium = true;
+                    users[userIndex].paymentPending = false;
+                    await DataService.updateUser(userId, users[userIndex]);
+                    
+                    this.loadUsers();
+                    this.loadAdminStats();
+                    showNotification('User upgraded to premium!', 'check');
+                }
+            }
+        };
+
+        // Global state
+        let currentUser = null;
+        let allProfiles = [];
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', async function() {
+            await loadProfiles();
+            setupEventListeners();
+            checkAuthStatus();
+        });
+
+        // Load profiles from API
+        async function loadProfiles() {
+            try {
+                allProfiles = await DataService.getProfiles();
+                displayProfiles(allProfiles);
+            } catch (error) {
+                console.error('Error loading profiles:', error);
+                showNotification('Error loading profiles. Using local data.', 'exclamation-triangle');
+            }
+        }
+
+        // Display profiles in the grid
+        function displayProfiles(profiles) {
+            const container = document.getElementById('profilesContainer');
+            
+            if (profiles.length === 0) {
+                container.innerHTML = '<div style="text-align: center; color: rgba(255,255,255,0.7); padding: 2rem;">No profiles found.</div>';
+                return;
+            }
+
+            container.innerHTML = profiles.map(profile => `
+                <div class="profile-card">
+                    <img src="${profile.image}" alt="${profile.name}" class="profile-img">
+                    <div class="profile-info">
+                        <div class="profile-name">
+                            ${profile.name}
+                            ${profile.isPremium ? '<span class="premium-badge"><i class="fas fa-check"></i></span>' : ''}
+                        </div>
+                        <div class="profile-university">
+                            <i class="fas fa-graduation-cap"></i>
+                            ${profile.course}
+                        </div>
+                        <p class="profile-bio">${profile.bio}</p>
+                        <div class="profile-interests">
+                            ${profile.interests.slice(0, 3).map(interest => 
+                                `<span class="interest-tag">${interest}</span>`
+                            ).join('')}
+                            ${profile.interests.length > 3 ? `<span class="interest-tag">+${profile.interests.length - 3}</span>` : ''}
+                        </div>
+                        <div class="profile-actions">
+                            <button class="action-btn primary" onclick="likeProfile('${profile.id}')">
+                                <i class="fas fa-heart"></i> Like
+                            </button>
+                            <button class="action-btn secondary" onclick="startChat('${profile.id}')">
+                                <i class="fas fa-comment"></i> Chat
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Login form
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            
+            // Signup form
+            document.getElementById('signupForm').addEventListener('submit', handleSignup);
+            
+            // Edit profile form
+            document.getElementById('editProfileForm').addEventListener('submit', handleEditProfile);
+            
+            // Chat functionality
+            document.getElementById('chatSend').addEventListener('click', sendChatMessage);
+            document.getElementById('chatInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendChatMessage();
+                }
+            });
+            
+            // Photo uploads
+            setupPhotoUpload('signupPhoto', 'signupPreview');
+            setupPhotoUpload('profilePhoto', 'editProfilePreview');
+            
+            // Form options selection
+            setupFormOptions();
+        }
+
+        // Handle user login
+        async function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            const users = await DataService.getUsers();
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                closeModal('loginModal');
+                showNotification(`Welcome back, ${user.name}!`, 'check');
+                updateUIForLoggedInUser();
+            } else {
+                showNotification('Invalid email or password!', 'exclamation-triangle');
+            }
+        }
+
+        // Handle user signup
+        async function handleSignup(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const userData = {
+                name: document.getElementById('signupName').value,
+                email: document.getElementById('signupEmail').value,
+                password: document.getElementById('signupPassword').value,
+                course: document.getElementById('userCourse').value,
+                type: document.getElementById('userType').value,
+                profilePhoto: document.getElementById('signupPreview').src || ''
+            };
+            
+            try {
+                const newUser = await DataService.createUser(userData);
+                currentUser = newUser;
+                localStorage.setItem('currentUser', JSON.stringify(newUser));
+                closeModal('signupModal');
+                showNotification(`Account created successfully! Welcome, ${newUser.name}!`, 'check');
+                updateUIForLoggedInUser();
+            } catch (error) {
+                showNotification('Error creating account. Please try again.', 'exclamation-triangle');
+            }
+        }
+
+        // Update UI for logged in user
+        function updateUIForLoggedInUser() {
+            if (currentUser) {
+                // Show user-specific sections
+                document.getElementById('myProfileLink').style.display = 'block';
+                document.getElementById('myChatsLink').style.display = 'block';
+                
+                // Hide auth buttons
+                document.querySelector('.auth-buttons').style.display = 'none';
+                
+                // Update profile section
+                document.getElementById('profileName').textContent = currentUser.name;
+                document.getElementById('profileCourse').textContent = currentUser.course;
+                document.getElementById('profileBio').textContent = currentUser.bio || 'No bio added yet.';
+                document.getElementById('profileAvatar').src = currentUser.profilePhoto || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(currentUser.name) + '&background=fd297b&color=fff';
+                
+                // Show profile section
+                document.getElementById('userProfileSection').style.display = 'block';
+                
+                // Update upgrade button based on premium status
+                const upgradeBtn = document.getElementById('upgradeBtn');
+                if (currentUser.premium) {
+                    upgradeBtn.innerHTML = '<i class="fas fa-crown"></i> Premium Member';
+                    upgradeBtn.disabled = true;
+                }
+            }
+        }
+
+        // Check authentication status on page load
+        function checkAuthStatus() {
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateUIForLoggedInUser();
+            }
+        }
+
+        // Like a profile
+        function likeProfile(profileId) {
+            if (!currentUser) {
+                showNotification('Please login to like profiles!', 'exclamation-triangle');
+                openModal('loginModal');
+                return;
+            }
+            
+            showNotification('Profile liked!', 'heart');
+        }
+
+        // Start chat with a profile
+        function startChat(profileId) {
+            if (!currentUser) {
+                showNotification('Please login to start chatting!', 'exclamation-triangle');
+                openModal('loginModal');
+                return;
+            }
+            
+            const profile = allProfiles.find(p => p.id === profileId);
+            if (profile) {
+                document.getElementById('chatName').textContent = profile.name;
+                document.getElementById('chatCourse').textContent = profile.course;
+                document.getElementById('chatAvatar').src = profile.image;
+                
+                openModal('chatModal');
+                loadChatMessages(profileId);
+            }
+        }
+
+        // Load chat messages
+        async function loadChatMessages(targetUserId) {
+            const chatBody = document.getElementById('chatBody');
+            const chats = await DataService.getChats();
+            const chatKey = [currentUser.id, targetUserId].sort().join('_');
+            
+            if (chats[chatKey]) {
+                chatBody.innerHTML = chats[chatKey].messages.map(msg => `
+                    <div class="message ${msg.senderId === currentUser.id ? 'sent' : 'received'}">
+                        ${msg.text}
+                        <div class="message-time">${new Date(msg.timestamp).toLocaleTimeString()}</div>
+                    </div>
+                `).join('');
+            } else {
+                chatBody.innerHTML = '<div style="text-align: center; color: rgba(255,255,255,0.7); padding: 2rem;">No messages yet. Start the conversation!</div>';
+            }
+            
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        // Send chat message
+        async function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // For demo purposes, using the first profile as target
+            const targetUserId = allProfiles[0]?.id;
+            if (!targetUserId) return;
+            
+            try {
+                await DataService.sendMessage(currentUser.id, targetUserId, message);
+                input.value = '';
+                loadChatMessages(targetUserId);
+            } catch (error) {
+                showNotification('Error sending message', 'exclamation-triangle');
+            }
+        }
+
+        // Modal functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function setupPhotoUpload(inputId, previewId) {
+            const input = document.getElementById(inputId);
+            const preview = document.getElementById(previewId);
+            
+            input.addEventListener('change', function() {
+                const file = this.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    
+                    reader.addEventListener('load', function() {
+                        preview.src = reader.result;
+                        preview.style.display = 'block';
+                    });
+                    
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        function setupFormOptions() {
+            // Setup form option selection for both signup and edit forms
+            document.querySelectorAll('.form-options').forEach(options => {
+                options.querySelectorAll('.form-option').forEach(option => {
+                    option.addEventListener('click', function() {
+                        // Remove selected class from siblings
+                        this.parentElement.querySelectorAll('.form-option').forEach(o => {
+                            o.classList.remove('selected');
+                        });
+                        
+                        // Add selected class to clicked option
+                        this.classList.add('selected');
+                        
+                        // Update hidden input
+                        const hiddenInput = this.closest('.form-group').querySelector('input[type="hidden"]');
+                        if (hiddenInput) {
+                            hiddenInput.value = this.getAttribute('data-value');
+                        }
+                    });
+                });
+            });
+        }
+
+        function showNotification(message, icon) {
+            const notificationContainer = document.getElementById('notificationContainer');
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.innerHTML = `
+                <i class="fas fa-${icon}"></i>
+                <div>${message}</div>
+                <button class="notification-close">&times;</button>
+            `;
+            
+            notificationContainer.appendChild(notification);
+            
+            // Add close functionality
+            notification.querySelector('.notification-close').addEventListener('click', function() {
+                notification.remove();
+            });
+            
+            // Remove notification after 5 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Admin tab navigation
+        function openAdminTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.admin-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.admin-tab').forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById('admin' + tabName.charAt(0).toUpperCase() + tabName.slice(1)).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Load tab-specific data
+            switch(tabName) {
+                case 'dashboard':
+                    AdminService.loadAdminStats();
+                    AdminService.loadRecentActivity();
+                    break;
+                case 'users':
+                    AdminService.loadUsers();
+                    break;
+                case 'payments':
+                    AdminService.loadPendingPayments();
+                    break;
+                case 'profiles':
+                    // Load profiles if needed
+                    break;
+                case 'testimonials':
+                    // Load testimonials if needed
+                    break;
+                case 'settings':
+                    AdminService.loadPlatformSettings();
+                    break;
+            }
+        }
+
+        // Initialize admin panel when modal opens
+        async function initAdminPanel() {
+            await AdminService.init();
+            openAdminTab('dashboard');
+        }
+
+        // Admin login handler
+        document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('adminEmail').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            if (email === AdminService.credentials.email && password === AdminService.credentials.password) {
+                closeModal('adminLoginModal');
+                openModal('adminPanel');
+                initAdminPanel();
+                showNotification('Admin access granted!', 'check');
+            } else {
+                showNotification('Invalid admin credentials!', 'exclamation-triangle');
+            }
+        });
+
+        // Payment modal functions
+        function goToPaymentStep(step) {
+            // Hide all steps
+            document.querySelectorAll('.payment-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all steps
+            document.querySelectorAll('.payment-step').forEach(step => {
+                step.classList.remove('active');
+            });
+            
+            // Show selected step
+            document.getElementById(`step${step}`).classList.add('active');
+            
+            // Show corresponding content
+            if (step === 1) {
+                document.getElementById('planSelection').classList.add('active');
+            } else if (step === 2) {
+                document.getElementById('paymentMethod').classList.add('active');
+            } else if (step === 3) {
+                document.getElementById('paymentConfirmation').classList.add('active');
+            }
+        }
+
+        function submitPayment() {
+            // In a real implementation, you would process payment here
+            goToPaymentStep(3);
+        }
+
+        // Start matching function
+        function startMatching() {
+            document.getElementById('profiles').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Handle edit profile form
+        async function handleEditProfile(e) {
+            e.preventDefault();
+            
+            const userData = {
+                name: document.getElementById('editName').value,
+                course: document.getElementById('editCourse').value,
+                bio: document.getElementById('editBio').value,
+                interests: document.getElementById('editInterests').value.split(',').map(i => i.trim()),
+                type: document.getElementById('editUserType').value
+            };
+            
+            if (currentUser) {
+                try {
+                    await DataService.updateUser(currentUser.id, userData);
+                    currentUser = { ...currentUser, ...userData };
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    closeModal('editProfileModal');
+                    showNotification('Profile updated successfully!', 'check');
+                    updateUIForLoggedInUser();
+                } catch (error) {
+                    showNotification('Error updating profile', 'exclamation-triangle');
+                }
+            }
+        }
+
+        // Initialize form options on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set default selected option for forms
+            document.querySelectorAll('.form-options').forEach(options => {
+                const firstOption = options.querySelector('.form-option');
+                if (firstOption) {
+                    firstOption.classList.add('selected');
+                    const hiddenInput = options.closest('.form-group').querySelector('input[type="hidden"]');
+                    if (hiddenInput) {
+                        hiddenInput.value = firstOption.getAttribute('data-value');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

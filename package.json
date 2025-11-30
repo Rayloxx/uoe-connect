@@ -1,0 +1,12 @@
+{
+  "name": "uoe-connect",
+  "version": "1.0.0",
+  "description": "University of Eldoret Campus Dating Platform",
+  "main": "index.html",
+  "scripts": {
+    "build": "echo 'No build process needed'"
+  },
+  "dependencies": {
+    "fs": "0.0.1-security"
+  }
+}
